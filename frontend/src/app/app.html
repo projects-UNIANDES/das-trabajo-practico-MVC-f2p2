@@ -1,0 +1,20 @@
+<div class="min-h-screen bg-gray-50 text-gray-800">
+  <header class="border-b border-gray-200 bg-white">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <a routerLink="/products" class="text-lg font-semibold text-gray-900">Ferretería</a>
+      <nav class="text-sm">
+        <a
+          routerLink="/products"
+          routerLinkActive="font-medium text-gray-900"
+          class="text-gray-500 hover:text-gray-900"
+        >
+          Productos
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8">
+    <router-outlet />
+  </main>
+</div>

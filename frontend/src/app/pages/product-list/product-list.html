@@ -1,0 +1,93 @@
+<section>
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-semibold text-gray-900">Productos</h1>
+      <p class="text-sm text-gray-500">Inventario de materiales de ferretería</p>
+    </div>
+    <a
+      routerLink="/products/new"
+      class="rounded-md bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+    >
+      Nuevo producto
+    </a>
+  </div>
+
+  <form [formGroup]="filters" (ngSubmit)="load()" class="mb-4 flex flex-wrap gap-2">
+    <input
+      type="search"
+      formControlName="search"
+      placeholder="Buscar por nombre o código"
+      class="min-w-60 flex-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+    />
+    <select
+      formControlName="categoryId"
+      class="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+    >
+      <option [ngValue]="0">Todas las categorías</option>
+      @for (category of categories(); track category.id) {
+        <option [ngValue]="category.id">{{ category.name }}</option>
+      }
+    </select>
+    <button
+      type="submit"
+      class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+    >
+      Buscar
+    </button>
+    <button type="button" (click)="clearFilters()" class="px-2 text-sm text-gray-500 hover:text-gray-800">
+      Limpiar
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{{ error() }}</p>
+  }
+
+  <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+    <table class="min-w-full text-sm">
+      <thead class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+        <tr>
+          <th class="px-4 py-3 font-medium">Código</th>
+          <th class="px-4 py-3 font-medium">Nombre</th>
+          <th class="px-4 py-3 font-medium">Categoría</th>
+          <th class="px-4 py-3 font-medium">Unidad</th>
+          <th class="px-4 py-3 text-right font-medium">Precio</th>
+          <th class="px-4 py-3 text-right font-medium">Stock</th>
+          <th class="px-4 py-3"><span class="sr-only">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        @if (loading()) {
+          <tr>
+            <td colspan="7" class="px-4 py-8 text-center text-gray-500">Cargando…</td>
+          </tr>
+        } @else {
+          @for (product of products(); track product.id) {
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-mono text-xs text-gray-500">{{ product.code }}</td>
+              <td class="px-4 py-3 font-medium text-gray-900">{{ product.name }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ product.category_name }}</td>
+              <td class="px-4 py-3 text-gray-600">{{ unitLabels[product.unit] }}</td>
+              <td class="px-4 py-3 text-right text-gray-900">{{ product.price | currency: 'USD' }}</td>
+              <td class="px-4 py-3 text-right">
+                <span [class]="product.stock < lowStockLimit ? 'font-medium text-amber-700' : 'text-gray-700'">
+                  {{ product.stock }}
+                </span>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-right">
+                <a [routerLink]="['/products', product.id, 'edit']" class="text-gray-600 hover:text-gray-900">Editar</a>
+                <button type="button" (click)="remove(product)" class="ml-3 text-red-600 hover:text-red-800">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="px-4 py-8 text-center text-gray-500">No se encontraron productos.</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
